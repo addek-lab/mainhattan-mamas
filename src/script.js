@@ -102,12 +102,12 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Contact Form Submission (works on any page that has the form)
-const form = document.getElementById('contactForm');
-if (form) {
-    const formSuccess = document.getElementById('formSuccess');
+// Formulare absenden (Kontaktformular #contactForm und weitere mit .js-form)
+function initForm(form) {
+    const formSuccess = form.querySelector('.form-success');
     const submitBtn = form.querySelector('button[type="submit"]');
     const submitLabel = submitBtn.innerHTML;
+    const successText = form.dataset.success || 'Vielen Dank! Wir melden uns bei dir.';
     let hideTimer;
 
     const showMessage = (ok, text) => {
@@ -136,15 +136,14 @@ if (form) {
         submitBtn.style.opacity = '0.8';
         submitBtn.style.cursor = 'not-allowed';
 
-        // Collect all form data dynamically
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-
-        // Collect checked checkboxes specifically for array-like values (e.g. interests)
-        const checkboxes = form.querySelectorAll('input[type="checkbox"][name="interests[]"]:checked');
-        if (checkboxes.length > 0) {
-            data.interests = Array.from(checkboxes).map(cb => cb.value);
-        }
+        // Alle Felder einsammeln; Checkbox-Gruppen (name="xyz[]") als Liste unter "xyz"
+        const data = Object.fromEntries(new FormData(form).entries());
+        form.querySelectorAll('input[type="checkbox"][name$="[]"]').forEach(cb => {
+            const key = cb.name.slice(0, -2);
+            delete data[cb.name];
+            if (!Array.isArray(data[key])) data[key] = [];
+            if (cb.checked) data[key].push(cb.value);
+        });
 
         fetch('contact.php', {
             method: 'POST',
@@ -158,7 +157,7 @@ if (form) {
             resetButton();
             if (responseData.status === 'success') {
                 form.reset();
-                showMessage(true, 'Vielen Dank! Wir melden uns bei dir.');
+                showMessage(true, successText);
             } else {
                 showMessage(false, responseData.message || 'Beim Senden ist etwas schiefgelaufen. Bitte versuche es später noch einmal oder schreib uns an hallo@mainhattan-mamas.de.');
             }
@@ -169,7 +168,32 @@ if (form) {
             showMessage(false, 'Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung oder schreib uns an hallo@mainhattan-mamas.de.');
         });
     });
+}
+document.querySelectorAll('#contactForm, form.js-form').forEach(initForm);
 
+// Terminauswahl mit Höchstzahl (z. B. Mama tankt auf: max. 2 Termine pro Anmeldung)
+document.querySelectorAll('[data-max-termine]').forEach(group => {
+    const max = Number(group.dataset.maxTermine);
+    const boxes = Array.from(group.querySelectorAll('input[type="checkbox"]'));
+    const status = group.querySelector('.date-picker__status');
+    const update = () => {
+        const n = boxes.filter(b => b.checked).length;
+        boxes.forEach(b => { b.disabled = !b.checked && n >= max; });
+        boxes[0].setCustomValidity(n ? '' : 'Bitte wähle mindestens einen Termin aus.');
+        if (status) {
+            status.textContent = n === 0 ? '' : n < max
+                ? `${n} Termin ausgewählt – du kannst noch einen weiteren wählen.`
+                : `${n} Termine ausgewählt (mehr geht pro Anmeldung nicht).`;
+        }
+    };
+    boxes.forEach(b => b.addEventListener('change', update));
+    group.closest('form').addEventListener('reset', () => setTimeout(update));
+    update();
+});
+
+// Vorauswahl im Kontaktformular per URL-Parameter
+const form = document.getElementById('contactForm');
+if (form) {
     // Handle URL parameters for pre-selecting checkboxes
     const urlParams = new URLSearchParams(window.location.search);
     const type = urlParams.get('type');

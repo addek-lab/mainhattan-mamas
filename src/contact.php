@@ -41,6 +41,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $interest = strip_tags(trim($input["interest"]));
     }
 
+    // Anmeldung "Mama tankt auf": Vorname + Name getrennt, 1–2 Termine
+    $termine = '';
+    if ($form_type === 'anmeldung_mama_tankt_auf') {
+        $vorname = isset($input['vorname']) ? strip_tags(trim($input["vorname"])) : '';
+        $nachname = isset($input['nachname']) ? strip_tags(trim($input["nachname"])) : '';
+        if (empty($vorname) || empty($nachname)) {
+            http_response_code(400);
+            echo json_encode(["status" => "error", "message" => "Bitte gib deinen Vornamen und Namen an."]);
+            exit;
+        }
+        $name = "$vorname $nachname";
+        $liste = (isset($input['termine']) && is_array($input['termine'])) ? $input['termine'] : [];
+        $liste = array_values(array_unique(array_filter($liste, function($t) {
+            return is_string($t) && preg_match('/^So\., \d{2}\.\d{2}\.2027$/', $t);
+        })));
+        if (count($liste) < 1 || count($liste) > 2) {
+            http_response_code(400);
+            echo json_encode(["status" => "error", "message" => "Bitte wähle einen oder zwei Termine aus."]);
+            exit;
+        }
+        $termine = "• " . implode("<br>• ", $liste);
+    }
+
     // Check if basic data is provided
     if (empty($name) || empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         http_response_code(400);
@@ -57,6 +80,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif ($form_type === 'einrichtung') {
         $subject_prefix = "Kooperationsanfrage Einrichtung:";
         $form_title = "Neue Kooperationsanfrage";
+    } elseif ($form_type === 'anmeldung_mama_tankt_auf') {
+        $subject_prefix = "Anmeldung Mama tankt auf:";
+        $form_title = "Neue Anmeldung: Mama tankt auf";
     } elseif ($form_type === 'kontakt') {
         $subject_prefix = "Neue Kontaktanfrage:";
         $form_title = "Neue Kontaktanfrage";
@@ -127,6 +153,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class='field'>
                     <div class='label'>Stadtteil / Ort</div>
                     <div class='value'>$stadtteil</div>
+                </div>";
+    }
+
+    if (!empty($termine)) {
+        $email_html .= "
+                <div class='field'>
+                    <div class='label'>Angemeldete Termine (9–12 Uhr)</div>
+                    <div class='value' style='line-height:1.8;'>$termine</div>
                 </div>";
     }
 

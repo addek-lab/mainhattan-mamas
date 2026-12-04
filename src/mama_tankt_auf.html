@@ -24,7 +24,7 @@
             <div class="container">
                 <div class="split-layout align-center reverse-mobile">
                     <div class="split-content">
-                        <span class="status-badge planning"><i data-lucide="clock"></i> In Planungsphase</span>
+                        <span class="status-badge planning"><i data-lucide="calendar"></i> Start: 14. Februar 2027</span>
                         <h1 class="section-title">Mama tankt auf</h1>
                         <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem;">Zeit für dich. Raum zum Durchatmen.</p>
                         <p class="offer-meta">Ein präventives Gesundheits- und Entlastungsangebot für Mütter · <span class="nowrap">Pilotphase Februar bis Oktober 2027</span></p>
@@ -103,13 +103,24 @@
                         <ul class="detail-list">
                             <li><i data-lucide="info"></i> <strong>Was:</strong> Ein präventives Gesundheits- und Entlastungsangebot für Mütter</li>
                             <li><i data-lucide="users"></i> <strong>Für wen:</strong> Ausschließlich für Mütter, eine Auszeit ohne Kinder</li>
-                            <li><i data-lucide="clock"></i> <strong>Wann:</strong> Jeden Sonntag, 9:00 – 12:00 Uhr (außer in den hessischen Schulferien und an Feiertagen)</li>
+                            <li><i data-lucide="clock"></i> <strong>Wann:</strong> Sonntags, 9:00 – 12:00 Uhr, <a href="#anmeldung">alle Termine</a></li>
                             <li><i data-lucide="calendar-range"></i> <strong>Pilotphase:</strong> 14. Februar bis 31. Oktober 2027, Auftakt am Valentinstag</li>
                             <li><i data-lucide="repeat"></i> <strong>Im Wechsel:</strong> Mama-Kompass und Mamas teilen Talente</li>
-                            <li><i data-lucide="gift"></i> <strong>Teilnahme:</strong> Kostenlos, auch ohne Mitgliedschaft</li>
-                            <li><i data-lucide="map-pin"></i> <strong>Ort:</strong> Frankfurt, wird rechtzeitig bekannt gegeben</li>
+                            <li><i data-lucide="gift"></i> <strong>Teilnahme:</strong> Kostenlos, auch ohne Mitgliedschaft. Bitte unbedingt anmelden.</li>
+                            <li>
+                                <i data-lucide="map-pin"></i>
+                                <div>
+                                    <strong>Ort:</strong> Evangelisches Familienzentrum am Weißen&nbsp;Stein<br>
+                                    Eschersheimer Landstraße&nbsp;565, 60431&nbsp;Frankfurt
+                                </div>
+                            </li>
                         </ul>
-                        <a href="#informieren" class="btn btn-primary" data-interesse="Mama tankt auf">Gib mir Bescheid, wenn’s losgeht</a>
+                        <a href="#anmeldung" class="btn btn-primary">Jetzt anmelden</a>
+                    </div>
+
+                    <div class="partner-card">
+                        <h3 class="partner-card__title">Kooperationspartner</h3>
+                        <p>„Mama tankt auf“ findet statt in Kooperation mit dem Evangelischen Familienzentrum am Weißen&nbsp;Stein.</p>
                     </div>
 
                     <div class="mitmach-card">
@@ -122,6 +133,140 @@
                             <a href="kontakt.html?projekt=mamatanktauf" class="btn btn-accent">Ich möchte einen Sonntagvormittag mitgestalten</a>
                             <p class="mitmach-card__extra"><strong>Für den Mama-Kompass suchen wir außerdem Fachberaterinnen</strong>, zum Beispiel Sozialpädagoginnen, systemische Beraterinnen, Familienberaterinnen oder Elternbegleiterinnen, gern selbst Mamas. Melde dich bei uns: <a class="nowrap" href="mailto:vorstand@mainhattan-mamas.de">vorstand@mainhattan-mamas.de</a></p>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Termine & Anmeldung -->
+        <section id="anmeldung" class="section section--surface section--border-top">
+            <div class="container">
+                <div class="anmeldung">
+                    <h2 class="section-title">Termine &amp; Anmeldung</h2>
+                    <ul class="detail-list">
+                        <li><i data-lucide="clock"></i> <strong>Uhrzeit:</strong> Sonntags, 9:00 – 12:00 Uhr</li>
+                        <li>
+                            <i data-lucide="map-pin"></i>
+                            <div>
+                                <strong>Ort:</strong> Evangelisches Familienzentrum am Weißen&nbsp;Stein<br>
+                                Eschersheimer Landstraße&nbsp;565, 60431&nbsp;Frankfurt
+                            </div>
+                        </li>
+                        <li><i data-lucide="gift"></i> <strong>Teilnahme:</strong> Kostenlos, aber bitte unbedingt anmelden</li>
+                    </ul>
+
+                    <div class="contact-form-wrapper">
+                        <h3 class="anmeldung__title">Jetzt anmelden</h3>
+                        <form id="anmeldeForm" class="js-form" data-success="Vielen Dank! Deine Anmeldung ist bei uns angekommen.">
+                            <div class="hp-field" aria-hidden="true">
+                                <label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                            </div>
+                            <input type="hidden" name="form_type" value="anmeldung_mama_tankt_auf">
+
+                            <fieldset class="date-picker" data-max-termine="2">
+                                <legend>Termine 2027 *</legend>
+                                <p class="form-hint">Wähle einen oder zwei Termine aus. Für weitere Termine kannst du dich später gern noch einmal anmelden.</p>
+                            <div class="date-month">
+                                <p class="date-month__title">Februar 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 14.02.2027"><span>14.02.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 21.02.2027"><span>21.02.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 28.02.2027"><span>28.02.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">März 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 07.03.2027"><span>07.03.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 14.03.2027"><span>14.03.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 21.03.2027"><span>21.03.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">April 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 04.04.2027"><span>04.04.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 11.04.2027"><span>11.04.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 18.04.2027"><span>18.04.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 25.04.2027"><span>25.04.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">Mai 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 02.05.2027"><span>02.05.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 09.05.2027"><span>09.05.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 23.05.2027"><span>23.05.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 30.05.2027"><span>30.05.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">Juni 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 06.06.2027"><span>06.06.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 13.06.2027"><span>13.06.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 20.06.2027"><span>20.06.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 27.06.2027"><span>27.06.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">August 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 08.08.2027"><span>08.08.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 15.08.2027"><span>15.08.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 22.08.2027"><span>22.08.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 29.08.2027"><span>29.08.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">September 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 05.09.2027"><span>05.09.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 12.09.2027"><span>12.09.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 19.09.2027"><span>19.09.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 26.09.2027"><span>26.09.</span></label>
+                                </div>
+                            </div>
+                            <div class="date-month">
+                                <p class="date-month__title">Oktober 2027</p>
+                                <div class="date-grid">
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 17.10.2027"><span>17.10.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 24.10.2027"><span>24.10.</span></label>
+                                    <label class="date-chip"><input type="checkbox" name="termine[]" value="So., 31.10.2027"><span>31.10.</span></label>
+                                </div>
+                            </div>
+                                <p class="date-picker__status" aria-live="polite"></p>
+                            </fieldset>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="anm-vorname">Vorname *</label>
+                                    <input type="text" id="anm-vorname" name="vorname" autocomplete="given-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="anm-nachname">Name *</label>
+                                    <input type="text" id="anm-nachname" name="nachname" autocomplete="family-name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="anm-email">E-Mail-Adresse *</label>
+                                <input type="email" id="anm-email" name="email" autocomplete="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="anm-phone">Telefonnummer (optional)</label>
+                                <input type="tel" id="anm-phone" name="phone" autocomplete="tel">
+                            </div>
+
+                            <div class="form-checkbox" style="margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted);">
+                                <input type="checkbox" id="anm-dsgvo" required>
+                                <label for="anm-dsgvo">Mit dem Absenden erklärst du dich damit einverstanden, dass Mainhattan Mamas e. V. deine Angaben zur Organisation von „Mama tankt auf“ nutzt. Jederzeit widerrufbar.</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-accent" style="width: 100%;">Verbindlich anmelden</button>
+                            <div class="form-success hidden" role="status"></div>
+                        </form>
                     </div>
                 </div>
             </div>
