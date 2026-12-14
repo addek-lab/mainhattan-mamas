@@ -29,6 +29,11 @@ jobs:
       - run: python build.py
         env:
           PREVIEW: '1'
+      # Nur Vorschau: Logo-Entwürfe unter einem nicht verlinkten Pfad (geht nie live, deploy.sh baut nur src/)
+      - run: |
+          mkdir -p dist/logo-entwuerfe-ut44g67c
+          cp design/gemeinsam-statt-einsam/entwuerfe/*.svg dist/logo-entwuerfe-ut44g67c/
+          cp design/gemeinsam-statt-einsam/entwuerfe/vergleich.html dist/logo-entwuerfe-ut44g67c/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
