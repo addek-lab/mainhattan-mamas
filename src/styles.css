@@ -1722,10 +1722,14 @@ body.nav-open { overflow: hidden; }
 .partner-card__logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .partner-logo { display: flex; align-items: center; justify-content: center; height: 96px; padding: 1rem 1.25rem; background: var(--color-surface); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); transition: var(--transition); }
 .partner-logo:hover { border-color: var(--color-accent); }
+.partner-card__logos--single { grid-template-columns: minmax(0, 260px); }
+div.partner-logo:hover { border-color: var(--color-border-light); }
+.partner-card__logos--single .partner-logo { height: 124px; padding: 0.75rem; }
+.partner-card__logos--single .partner-logo img { max-height: 96px; }
 .partner-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; }
 @media (max-width: 480px) {
     .partner-card { padding: 1rem; }
-    .partner-card__logos { grid-template-columns: minmax(0, 1fr); }
+    .partner-card__logos, .partner-card__logos--single { grid-template-columns: minmax(0, 1fr); }
     .partner-logo { height: 88px; }
 }
 
