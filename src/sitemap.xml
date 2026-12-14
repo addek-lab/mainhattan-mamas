@@ -25,6 +25,10 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://mainhattan-mamas.de/gemeinsam_statt_einsam.html</loc>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://mainhattan-mamas.de/angebote_einrichtungen.html</loc>
         <priority>0.8</priority>
     </url>

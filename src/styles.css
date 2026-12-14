@@ -1782,7 +1782,9 @@ div.partner-logo:hover { border-color: var(--color-border-light); }
     .fee-bank dd { margin-bottom: 0.6rem; }
 }
 .offer-card picture { display: block; margin: -2rem -2rem 1.5rem; }
-.offer-card picture .card-img, .offer-card > .card-img { width: 100%; margin: 0; border-radius: 0; }
+.offer-card picture .card-img { width: 100%; margin: 0; border-radius: 0; }
+/* Bild ohne <picture> (z. B. mit ?v= im Namen) genauso randlos */
+.offer-card > .card-img { width: calc(100% + 4rem); max-width: none; margin: -2rem -2rem 1.5rem; border-radius: 0; }
 
 /* ── MAMA-GRUPPEN (Mitmachen) ────────────────────────────── */
 .chip-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 2rem auto; padding: 0; max-width: 860px; }
