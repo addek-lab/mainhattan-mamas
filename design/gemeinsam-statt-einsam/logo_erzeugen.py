@@ -52,7 +52,7 @@ def text_width(font, text, size, tracking=0.0):
 
 
 def mark(x, y, s, light=False):
-    """Bildmarke: zwei Mütter bilden ein Herz, in der Mitte ein Kind. Box 100x100 bei (x,y), Faktor s."""
+    """Bildmarke: zwei Erwachsene bilden ein Herz, in der Mitte ein Kind. Box 100x100 bei (x,y), Faktor s."""
     left, right = (CREAM, CREAM) if light else (BLUSH, GREEN)
     child = BLUSH if light else CREAM
     return f'''<g transform="translate({x} {y}) scale({s})">

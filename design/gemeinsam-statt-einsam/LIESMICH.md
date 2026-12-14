@@ -1,6 +1,6 @@
 # Logo „Gemeinsam statt einsam“ (Entwurf, 14.12.2026)
 
-Bildmarke: Zwei Mütter bilden gemeinsam ein Herz, in der Mitte ist ein Kind geborgen.
+Bildmarke: Zwei Erwachsene (Mütter und/oder Väter) bilden gemeinsam ein Herz, in der Mitte ist ein Kind geborgen.
 Farben und Schrift wie die Website: Grün #1A332F, Rosé #D27D77, Creme #F5F3E6; Lora (Titel), Nunito Sans (Absender).
 Die Schrift ist in Pfade umgewandelt, die Dateien sehen also überall gleich aus, auch ohne installierte Schriften.
 
