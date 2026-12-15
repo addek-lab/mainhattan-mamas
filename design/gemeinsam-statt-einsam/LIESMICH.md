@@ -16,7 +16,8 @@ Die Schrift ist in Pfade umgewandelt, die Dateien sehen also überall gleich aus
 - **PNG** (transparenter Hintergrund, 3000 px bzw. 1500 px breit) für Word, Pages, PowerPoint.
 - Auf der Website: `src/logo_gemeinsam_statt_einsam.svg` (= Querformat) auf `alleinerziehende.html`.
 
-Flyer für Kooperationspartner und Förderer (DIN A4, 1 Seite): `flyer/` (HTML-Vorlage + PDF).
+Flyer für Kooperationspartner und Förderer (DIN A4, 1 Seite): `flyer/gemeinsam-statt-einsam-partner-flyer.pdf`.
+Texte ändern in `flyer/flyer.html`, dann in Chrome öffnen → Drucken → „Als PDF speichern“ (Ränder: Keine, Hintergrundgrafiken an).
 
 Neu erzeugen: `entwuerfe_erzeugen.py` (braucht `fonttools[woff]`), Dateien `entwuerfe/d-geborgen-*` hierher kopieren.
 Ordner `entwuerfe/`: alle vier Entwürfe (A Herz, B Umarmung, C Halt, D Geborgen) und `vergleich.html`.

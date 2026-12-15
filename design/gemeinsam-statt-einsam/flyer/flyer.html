@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Gemeinsam statt einsam – Kooperationspartner und Förderer gesucht</title>
+<!--
+  Flyer DIN A4, 1 Seite, für mögliche Kooperationspartner und Förderer.
+  PDF erzeugen: in Chrome öffnen → Drucken → „Als PDF speichern“, Ränder: Keine, Hintergrundgrafiken: an.
+  (Oder automatisch, siehe LIESMICH.md im Ordner darüber.)
+-->
+<style>
+@font-face { font-family: "Lora"; src: url("../../../src/fonts/lora.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: "Lora"; src: url("../../../src/fonts/lora-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "Nunito Sans"; src: url("../../../src/fonts/nunito-sans.woff2") format("woff2"); font-weight: 200 1000; }
+
+@page { size: A4; margin: 0; }
+:root {
+  --gruen: #1A332F; --rose: #D27D77; --creme: #F5F3E6; --text: #1A332F; --muted: #536B67;
+  --linie: #E8E2D9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body {
+  font-family: "Nunito Sans", sans-serif; font-size: 9.6pt; line-height: 1.45; color: var(--text);
+  background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.seite { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Kopf */
+.kopf { background: var(--creme); padding: 9mm 15mm 6.5mm; display: grid; grid-template-columns: 1fr 56mm; gap: 8mm; align-items: center; }
+.kopf .logo { width: 62mm; display: block; margin-bottom: 4mm; }
+.kicker { font-size: 8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); margin-bottom: 2mm; }
+h1 { font-family: "Lora", serif; font-weight: 500; font-size: 18pt; line-height: 1.2; margin-bottom: 2.5mm; }
+.kopf p { font-size: 9.8pt; }
+.kopf .bild { width: 54mm; height: 54mm; border-radius: 5mm; object-fit: cover; display: block; }
+
+/* Inhalt */
+.inhalt { padding: 7mm 15mm 0; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
+h2 { font-family: "Lora", serif; font-weight: 500; font-size: 13.5pt; margin-bottom: 2.2mm; }
+h3 { font-family: "Lora", serif; font-weight: 600; font-size: 10.5pt; margin-bottom: 1mm; }
+.betont { font-family: "Lora", serif; font-style: italic; font-size: 11pt; color: var(--gruen); }
+
+.eckdaten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.eckdaten div { border-top: 0.6mm solid var(--rose); padding-top: 1.8mm; }
+.eckdaten strong { display: block; font-size: 7.5pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+.eckdaten span { font-family: "Lora", serif; font-size: 10.5pt; }
+
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.ort { background: var(--creme); border-radius: 3mm; padding: 4mm 5mm; }
+.ort .wo { font-size: 7.5pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); }
+
+.gesucht { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.karte { border: 0.3mm solid var(--linie); border-radius: 3mm; padding: 4mm 4.5mm; position: relative; }
+.karte h3 { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.5mm; }
+.karte .nr { flex: none; width: 6mm; height: 6mm; border-radius: 50%; background: var(--gruen); color: #fff; font-family: "Nunito Sans", sans-serif; font-weight: 800; font-size: 8.5pt;
+  display: inline-flex; align-items: center; justify-content: center; }
+.karte p { font-size: 9pt; }
+
+.ueber { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8mm; align-items: center; }
+.zitat { font-family: "Lora", serif; font-style: italic; font-size: 12.5pt; line-height: 1.35; color: var(--gruen); border-left: 0.8mm solid var(--rose); padding-left: 4mm; }
+.ueber ul { list-style: none; }
+.ueber li { padding-left: 4mm; position: relative; margin-bottom: 1mm; font-size: 9pt; }
+.ueber li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--rose); }
+
+/* Fuß */
+.fuss { background: var(--gruen); color: #fff; padding: 5.5mm 15mm 6mm; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; margin-top: 5mm; }
+.fuss h2 { color: #fff; margin-bottom: 1.5mm; }
+.fuss p { font-size: 9.4pt; color: #E9EEEC; }
+.fuss .kontakt { font-size: 10pt; line-height: 1.6; }
+.fuss .kontakt b { color: #fff; }
+.fuss .klein { font-size: 7.6pt; color: #B9C6C3; margin-top: 2mm; }
+.fuss .zeichen { width: 22mm; display: block; }
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <header class="kopf">
+    <div>
+      <img class="logo" src="../gemeinsam-statt-einsam-quer.svg" alt="Gemeinsam statt einsam – Mainhattan Mamas e.V.">
+      <p class="kicker">Partner und Förderer gesucht</p>
+      <h1>Ein Ort für Familien, die einen geliebten Menschen verloren&nbsp;haben</h1>
+      <p>Wenn ein Elternteil stirbt, bleibt die Familie mit Trauer und Alltag oft allein. Mit „Gemeinsam statt einsam“ schaffen wir einen Treffpunkt für verwitwete Mütter und Väter und ihre Kinder. Dafür suchen wir Partner, die mit uns anfangen.</p>
+    </div>
+    <img class="bild" src="../../../src/illu_gemeinsam_statt_einsam.jpg" alt="">
+  </header>
+
+  <main class="inhalt">
+
+    <section>
+      <h2>Das Angebot</h2>
+      <p style="margin-bottom: 3mm;">Eltern tauschen sich mit anderen Betroffenen aus, die Kinder haben ein eigenes Programm und lernen Kinder mit einer ähnlichen Geschichte kennen. Keine Therapie, sondern ein Ort der Begegnung.</p>
+      <div class="eckdaten">
+        <div><strong>Start</strong><span>April 2027</span></div>
+        <div><strong>Rhythmus</strong><span>Einmal im Monat, samstags</span></div>
+        <div><strong>Orte</strong><span>Seligenstadt und Frankfurt im Wechsel</span></div>
+        <div><strong>Teilnahme</strong><span>Kostenlos für Eltern und Kinder</span></div>
+      </div>
+    </section>
+
+    <section class="zwei">
+      <div class="ort">
+        <p class="wo">Seligenstadt</p>
+        <h3>Gemeinsames Frühstück mit Kinderprogramm</h3>
+        <p>Die Eltern frühstücken in Ruhe, die Kinder basteln und töpfern nebenan.</p>
+      </div>
+      <div class="ort">
+        <p class="wo">Frankfurt</p>
+        <h3>Gemeinsamer Ausflug</h3>
+        <p>Eltern und Kinder sind zusammen unterwegs, Gespräche entstehen nebenbei.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dafür suchen wir Sie</h2>
+      <div class="gesucht">
+        <div class="karte">
+          <h3><span class="nr">1</span>Räume</h3>
+          <p>in <b>Seligenstadt</b> und <b>Frankfurt</b>, jeweils an einem Samstag alle zwei Monate.</p>
+        </div>
+        <div class="karte">
+          <h3><span class="nr">2</span>Trauerbegleitung</h3>
+          <p>Trauerbegleiterinnen und Trauerbegleiter für <b>beide Standorte</b>, für Eltern und Kinder.</p>
+        </div>
+        <div class="karte">
+          <h3><span class="nr">3</span>Förderung</h3>
+          <p>für Frühstück, Bastel- und Töpfermaterial und Eintritte, damit alles <b>kostenlos</b> bleibt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ueber">
+      <div>
+        <h2>Über uns</h2>
+        <p>Mainhattan Mamas e.V. ist ein gemeinnütziger Verein aus Frankfurt. Wir bringen Familien zusammen und stärken sie im Alltag, mit niedrigschwelligen Angeboten im Stadtteil. Unsere Partner nennen wir gern auf unserer Website.</p>
+      </div>
+      <p class="zitat">„Niemand soll mit seiner Trauer allein bleiben, auch die Kinder&nbsp;nicht.“</p>
+    </section>
+
+  </main>
+
+  <footer class="fuss">
+    <div>
+      <h2>Sprechen Sie uns an</h2>
+      <p class="kontakt"><b>hallo@mainhattan-mamas.de</b> · 069 45094166<br>
+      mainhattan-mamas.de/alleinerziehende.html</p>
+      <p class="klein">Mainhattan Mamas e.V. · Konrad-Broßwitz-Straße 11 · 60487 Frankfurt<br>
+      Spendenkonto: Frankfurter Sparkasse · IBAN DE08 5005 0201 0200 8577 03 · BIC HELADEF1822</p>
+    </div>
+    <img class="zeichen" src="../gemeinsam-statt-einsam-zeichen-hell.svg" alt="">
+  </footer>
+
+</div>
+</body>
+</html>
