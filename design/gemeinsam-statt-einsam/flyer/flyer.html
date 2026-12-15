@@ -27,7 +27,7 @@ svg.ic { width: 100%; height: 100%; display: block; }
 .hero { position: relative; height: 73mm; }
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block; }
 .hero .bogen { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 22mm; display: block; }
-.hero .pille { position: absolute; top: 9mm; right: 12mm; background: var(--rose); color: #fff; font-weight: 800; font-size: 8pt;
+.pille { display: inline-block; margin-bottom: 3.5mm; background: var(--rose); color: #fff; font-weight: 800; font-size: 8pt;
   letter-spacing: 0.12em; text-transform: uppercase; padding: 2.4mm 4.5mm; border-radius: 99px; }
 
 /* ── Logo-Karte + Titel ── */
@@ -90,13 +90,13 @@ svg.ic { width: 100%; height: 100%; display: block; }
 
   <div class="hero">
     <img src="../../../src/illu_gemeinsam_statt_einsam.jpg" alt="">
-    <span class="pille">Partner &amp; Förderer gesucht</span>
     <svg class="bogen" viewBox="0 0 210 22" preserveAspectRatio="none"><path d="M0 22 L0 12 C 50 0 150 -2 210 10 L210 22 Z" fill="#F5F3E6"/></svg>
   </div>
 
   <div class="titel">
     <div class="logokarte"><img src="../gemeinsam-statt-einsam-gestapelt.svg" alt="Gemeinsam statt einsam – Mainhattan Mamas e.V."></div>
-    <h1>Damit keine Familie mit ihrer Trauer <em>allein</em> bleibt.</h1>
+    <div><span class="pille">Partner &amp; Förderer gesucht</span>
+    <h1>Damit keine Familie mit ihrer Trauer <em>allein</em> bleibt.</h1></div>
   </div>
 
   <p class="intro">Wenn ein Elternteil stirbt, steht die Familie vor Trauer und Alltag zugleich. „Gemeinsam statt einsam“ ist ein Treffpunkt für verwitwete Mütter und Väter und ihre Kinder: Austausch unter Betroffenen, Programm für die Kinder, eine Pause vom Alltag.</p>
