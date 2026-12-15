@@ -2,11 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Gemeinsam statt einsam – Kooperationspartner und Förderer gesucht</title>
+<title>Gemeinsam statt einsam – Partner und Förderer gesucht</title>
 <!--
-  Flyer DIN A4, 1 Seite, für mögliche Kooperationspartner und Förderer.
-  PDF erzeugen: in Chrome öffnen → Drucken → „Als PDF speichern“, Ränder: Keine, Hintergrundgrafiken: an.
-  (Oder automatisch, siehe LIESMICH.md im Ordner darüber.)
+  Flyer DIN A4, 1 Seite, für mögliche Kooperationspartner und Förderer (Sie-Form).
+  PDF: in Chrome öffnen → Drucken → „Als PDF speichern“, Ränder: Keine, Hintergrundgrafiken: an.
 -->
 <style>
 @font-face { font-family: "Lora"; src: url("../../../src/fonts/lora.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
@@ -14,141 +13,136 @@
 @font-face { font-family: "Nunito Sans"; src: url("../../../src/fonts/nunito-sans.woff2") format("woff2"); font-weight: 200 1000; }
 
 @page { size: A4; margin: 0; }
-:root {
-  --gruen: #1A332F; --rose: #D27D77; --creme: #F5F3E6; --text: #1A332F; --muted: #536B67;
-  --linie: #E8E2D9;
-}
+:root { --gruen: #1A332F; --gruen2: #2B4A44; --rose: #D27D77; --rose-hell: #F7E4E1; --creme: #F5F3E6; --muted: #536B67; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 210mm; height: 297mm; }
-body {
-  font-family: "Nunito Sans", sans-serif; font-size: 9.6pt; line-height: 1.45; color: var(--text);
-  background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact;
-}
-.seite { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; }
+body { font-family: "Nunito Sans", sans-serif; font-size: 9.8pt; line-height: 1.45; color: var(--gruen);
+  background: var(--creme); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+.seite { position: relative; width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
+.seite > * { flex: none; }
+svg.ic { width: 100%; height: 100%; display: block; }
 
-/* Kopf */
-.kopf { background: var(--creme); padding: 9mm 15mm 6.5mm; display: grid; grid-template-columns: 1fr 56mm; gap: 8mm; align-items: center; }
-.kopf .logo { width: 62mm; display: block; margin-bottom: 4mm; }
-.kicker { font-size: 8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); margin-bottom: 2mm; }
-h1 { font-family: "Lora", serif; font-weight: 500; font-size: 18pt; line-height: 1.2; margin-bottom: 2.5mm; }
-.kopf p { font-size: 9.8pt; }
-.kopf .bild { width: 54mm; height: 54mm; border-radius: 5mm; object-fit: cover; display: block; }
+/* ── Bild oben mit weichem Bogen ── */
+.hero { position: relative; height: 73mm; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block; }
+.hero .bogen { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 22mm; display: block; }
+.hero .pille { position: absolute; top: 9mm; right: 12mm; background: var(--rose); color: #fff; font-weight: 800; font-size: 8pt;
+  letter-spacing: 0.12em; text-transform: uppercase; padding: 2.4mm 4.5mm; border-radius: 99px; }
 
-/* Inhalt */
-.inhalt { padding: 7mm 15mm 0; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
-h2 { font-family: "Lora", serif; font-weight: 500; font-size: 13.5pt; margin-bottom: 2.2mm; }
-h3 { font-family: "Lora", serif; font-weight: 600; font-size: 10.5pt; margin-bottom: 1mm; }
-.betont { font-family: "Lora", serif; font-style: italic; font-size: 11pt; color: var(--gruen); }
+/* ── Logo-Karte + Titel ── */
+.titel { position: relative; display: grid; grid-template-columns: 60mm 1fr; gap: 9mm; padding: 0 14mm; margin-top: -25mm; align-items: end; }
+.logokarte { background: #fff; border-radius: 7mm; padding: 5mm 5.5mm 4.5mm; border: 0.3mm solid #ECE6D8; }
+.logokarte img { width: 100%; display: block; }
+.titel h1 { font-family: "Lora", serif; font-weight: 500; font-size: 22pt; line-height: 1.16; padding-bottom: 1mm; }
+.titel h1 em { color: var(--rose); }
 
-.eckdaten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-.eckdaten div { border-top: 0.6mm solid var(--rose); padding-top: 1.8mm; }
-.eckdaten strong { display: block; font-size: 7.5pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-.eckdaten span { font-family: "Lora", serif; font-size: 10.5pt; }
+.intro { padding: 5mm 14mm 0; font-size: 10.4pt; line-height: 1.5; }
 
-.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-.ort { background: var(--creme); border-radius: 3mm; padding: 4mm 5mm; }
-.ort .wo { font-size: 7.5pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); }
+/* ── Eckdaten als Chips ── */
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; padding: 5mm 14mm 0; }
+.chip { background: #fff; border-radius: 4mm; padding: 3.2mm 3.5mm; display: flex; gap: 2.5mm; align-items: center; }
+.chip .i { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: var(--rose-hell); color: var(--rose); padding: 1.8mm; }
+.chip b { display: block; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; line-height: 1.2; }
+.chip span { display: block; font-family: "Lora", serif; font-size: 9.6pt; line-height: 1.2; }
 
-.gesucht { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-.karte { border: 0.3mm solid var(--linie); border-radius: 3mm; padding: 4mm 4.5mm; position: relative; }
-.karte h3 { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.5mm; }
-.karte .nr { flex: none; width: 6mm; height: 6mm; border-radius: 50%; background: var(--gruen); color: #fff; font-family: "Nunito Sans", sans-serif; font-weight: 800; font-size: 8.5pt;
-  display: inline-flex; align-items: center; justify-content: center; }
-.karte p { font-size: 9pt; }
+/* ── Zwei Orte ── */
+.orte { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; padding: 4mm 14mm 0; }
+.ort { border-radius: 6mm; padding: 4.2mm 5mm; display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; align-items: center; }
+.ort .i { width: 13mm; height: 13mm; border-radius: 50%; padding: 3.2mm; }
+.ort .wo { font-size: 7.4pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .6mm; }
+.ort h3 { font-family: "Lora", serif; font-weight: 500; font-size: 12.5pt; line-height: 1.2; margin-bottom: 1mm; }
+.ort p { font-size: 9pt; }
+.ort--gruen { background: var(--gruen); color: #fff; }
+.ort--gruen .i { background: rgba(255,255,255,.12); color: #fff; }
+.ort--gruen .wo { color: #F0B5AF; }
+.ort--gruen p { color: #DCE4E2; }
+.ort--rose { background: var(--rose-hell); }
+.ort--rose .i { background: #fff; color: var(--rose); }
+.ort--rose .wo { color: #B5625D; }
 
-.ueber { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8mm; align-items: center; }
-.zitat { font-family: "Lora", serif; font-style: italic; font-size: 12.5pt; line-height: 1.35; color: var(--gruen); border-left: 0.8mm solid var(--rose); padding-left: 4mm; }
-.ueber ul { list-style: none; }
-.ueber li { padding-left: 4mm; position: relative; margin-bottom: 1mm; font-size: 9pt; }
-.ueber li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--rose); }
+/* ── Wir suchen ── */
+.suchen { padding: 5.5mm 14mm 0; }
+.suchen h2 { font-family: "Lora", serif; font-weight: 500; font-size: 15pt; text-align: center; margin-bottom: 3mm; }
+.suchen h2 em { color: var(--rose); }
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.karte { background: #fff; border-radius: 6mm; padding: 4mm 4.5mm 3.8mm; text-align: center; }
+.karte .i { width: 12mm; height: 12mm; margin: 0 auto 2mm; border-radius: 50%; background: var(--gruen); color: #fff; padding: 3mm; }
+.karte h3 { font-family: "Lora", serif; font-weight: 600; font-size: 11pt; margin-bottom: 1mm; }
+.karte p { font-size: 8.8pt; line-height: 1.4; color: #2F4844; }
 
-/* Fuß */
-.fuss { background: var(--gruen); color: #fff; padding: 5.5mm 15mm 6mm; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; margin-top: 5mm; }
-.fuss h2 { color: #fff; margin-bottom: 1.5mm; }
-.fuss p { font-size: 9.4pt; color: #E9EEEC; }
-.fuss .kontakt { font-size: 10pt; line-height: 1.6; }
-.fuss .kontakt b { color: #fff; }
-.fuss .klein { font-size: 7.6pt; color: #B9C6C3; margin-top: 2mm; }
-.fuss .zeichen { width: 22mm; display: block; }
+/* ── Fuß ── */
+.fuss { margin-top: auto; position: relative; background: var(--gruen); color: #fff; padding: 6mm 14mm 5.5mm; overflow: hidden; }
+.fuss .blatt { position: absolute; right: -20mm; top: -16mm; width: 58mm; opacity: .09; }
+.fuss .reihe { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; }
+.fuss h2 { font-family: "Lora", serif; font-weight: 500; font-size: 15pt; margin-bottom: 2.5mm; }
+.fuss h2 em { color: #F0B5AF; }
+.kontakt { display: grid; gap: 1.4mm; font-size: 10.2pt; }
+.kontakt div { display: flex; align-items: center; gap: 2.5mm; }
+.kontakt .i { width: 5mm; height: 5mm; color: #F0B5AF; flex: none; }
+.ueber { max-width: 66mm; font-size: 8.4pt; color: #C9D5D2; line-height: 1.45; }
+.ueber b { color: #fff; }
+.klein { position: relative; margin-top: 3.5mm; padding-top: 2.5mm; border-top: 1px solid rgba(255,255,255,.15); font-size: 7.4pt; color: #A9BAB6; }
 </style>
 </head>
 <body>
 <div class="seite">
 
-  <header class="kopf">
-    <div>
-      <img class="logo" src="../gemeinsam-statt-einsam-quer.svg" alt="Gemeinsam statt einsam – Mainhattan Mamas e.V.">
-      <p class="kicker">Partner und Förderer gesucht</p>
-      <h1>Ein Ort für Familien, die einen geliebten Menschen verloren&nbsp;haben</h1>
-      <p>Wenn ein Elternteil stirbt, bleibt die Familie mit Trauer und Alltag oft allein. Mit „Gemeinsam statt einsam“ schaffen wir einen Treffpunkt für verwitwete Mütter und Väter und ihre Kinder. Dafür suchen wir Partner, die mit uns anfangen.</p>
+  <div class="hero">
+    <img src="../../../src/illu_gemeinsam_statt_einsam.jpg" alt="">
+    <span class="pille">Partner &amp; Förderer gesucht</span>
+    <svg class="bogen" viewBox="0 0 210 22" preserveAspectRatio="none"><path d="M0 22 L0 12 C 50 0 150 -2 210 10 L210 22 Z" fill="#F5F3E6"/></svg>
+  </div>
+
+  <div class="titel">
+    <div class="logokarte"><img src="../gemeinsam-statt-einsam-gestapelt.svg" alt="Gemeinsam statt einsam – Mainhattan Mamas e.V."></div>
+    <h1>Damit keine Familie mit ihrer Trauer <em>allein</em> bleibt.</h1>
+  </div>
+
+  <p class="intro">Wenn ein Elternteil stirbt, steht die Familie vor Trauer und Alltag zugleich. „Gemeinsam statt einsam“ ist ein Treffpunkt für verwitwete Mütter und Väter und ihre Kinder: Austausch unter Betroffenen, Programm für die Kinder, eine Pause vom Alltag.</p>
+
+  <div class="chips">
+    <div class="chip"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> </svg></div><div><b>Start</b><span>April 2027</span></div></div>
+    <div class="chip"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /> </svg></div><div><b>Rhythmus</b><span>1× im Monat, samstags</span></div></div>
+    <div class="chip"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></div><div><b>Orte</b><span>2 Orte im Wechsel</span></div></div>
+    <div class="chip"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /> </svg></div><div><b>Teilnahme</b><span>kostenlos</span></div></div>
+  </div>
+
+  <div class="orte">
+    <div class="ort ort--gruen">
+      <div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /> </svg></div>
+      <div><p class="wo">Seligenstadt</p><h3>Frühstück mit Kinderprogramm</h3><p>Die Eltern frühstücken in Ruhe, die Kinder basteln und töpfern nebenan.</p></div>
     </div>
-    <img class="bild" src="../../../src/illu_gemeinsam_statt_einsam.jpg" alt="">
-  </header>
+    <div class="ort ort--rose">
+      <div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg></div>
+      <div><p class="wo">Frankfurt</p><h3>Gemeinsamer Ausflug</h3><p>Eltern und Kinder sind zusammen unterwegs, Gespräche entstehen nebenbei.</p></div>
+    </div>
+  </div>
 
-  <main class="inhalt">
+  <div class="suchen">
+    <h2>Dafür suchen wir <em>Sie</em></h2>
+    <div class="karten">
+      <div class="karte"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></div><h3>Räume</h3><p>in Seligenstadt und Frankfurt, jeweils an einem Samstag alle zwei Monate</p></div>
+      <div class="karte"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 15 6 6" /> <path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z" /> </svg></div><h3>Trauerbegleitung</h3><p>Trauerbegleiterinnen und Trauerbegleiter für beide Standorte</p></div>
+      <div class="karte"><div class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /> </svg></div><h3>Förderung</h3><p>für Frühstück, Material und Eintritte, damit alles kostenlos bleibt</p></div>
+    </div>
+  </div>
 
-    <section>
-      <h2>Das Angebot</h2>
-      <p style="margin-bottom: 3mm;">Eltern tauschen sich mit anderen Betroffenen aus, die Kinder haben ein eigenes Programm und lernen Kinder mit einer ähnlichen Geschichte kennen. Keine Therapie, sondern ein Ort der Begegnung.</p>
-      <div class="eckdaten">
-        <div><strong>Start</strong><span>April 2027</span></div>
-        <div><strong>Rhythmus</strong><span>Einmal im Monat, samstags</span></div>
-        <div><strong>Orte</strong><span>Seligenstadt und Frankfurt im Wechsel</span></div>
-        <div><strong>Teilnahme</strong><span>Kostenlos für Eltern und Kinder</span></div>
-      </div>
-    </section>
-
-    <section class="zwei">
-      <div class="ort">
-        <p class="wo">Seligenstadt</p>
-        <h3>Gemeinsames Frühstück mit Kinderprogramm</h3>
-        <p>Die Eltern frühstücken in Ruhe, die Kinder basteln und töpfern nebenan.</p>
-      </div>
-      <div class="ort">
-        <p class="wo">Frankfurt</p>
-        <h3>Gemeinsamer Ausflug</h3>
-        <p>Eltern und Kinder sind zusammen unterwegs, Gespräche entstehen nebenbei.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Dafür suchen wir Sie</h2>
-      <div class="gesucht">
-        <div class="karte">
-          <h3><span class="nr">1</span>Räume</h3>
-          <p>in <b>Seligenstadt</b> und <b>Frankfurt</b>, jeweils an einem Samstag alle zwei Monate.</p>
-        </div>
-        <div class="karte">
-          <h3><span class="nr">2</span>Trauerbegleitung</h3>
-          <p>Trauerbegleiterinnen und Trauerbegleiter für <b>beide Standorte</b>, für Eltern und Kinder.</p>
-        </div>
-        <div class="karte">
-          <h3><span class="nr">3</span>Förderung</h3>
-          <p>für Frühstück, Bastel- und Töpfermaterial und Eintritte, damit alles <b>kostenlos</b> bleibt.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="ueber">
+  <div class="fuss">
+    <img class="blatt" src="../gemeinsam-statt-einsam-zeichen-hell.svg" alt="">
+    <div class="reihe">
       <div>
-        <h2>Über uns</h2>
-        <p>Mainhattan Mamas e.V. ist ein gemeinnütziger Verein aus Frankfurt. Wir bringen Familien zusammen und stärken sie im Alltag, mit niedrigschwelligen Angeboten im Stadtteil. Unsere Partner nennen wir gern auf unserer Website.</p>
+        <h2>Sprechen Sie <em>uns</em> an</h2>
+        <div class="kontakt">
+          <div><span class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg></span><a href="mailto:hallo@mainhattan-mamas.de"><b>hallo@mainhattan-mamas.de</b></a></div>
+          <div><span class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></span><a href="tel:+496945094166">069 45094166</a></div>
+          <div><span class="i"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> </svg></span><a href="https://mainhattan-mamas.de/alleinerziehende.html">mainhattan-mamas.de/alleinerziehende.html</a></div>
+        </div>
       </div>
-      <p class="zitat">„Niemand soll mit seiner Trauer allein bleiben, auch die Kinder&nbsp;nicht.“</p>
-    </section>
-
-  </main>
-
-  <footer class="fuss">
-    <div>
-      <h2>Sprechen Sie uns an</h2>
-      <p class="kontakt"><b>hallo@mainhattan-mamas.de</b> · 069 45094166<br>
-      mainhattan-mamas.de/alleinerziehende.html</p>
-      <p class="klein">Mainhattan Mamas e.V. · Konrad-Broßwitz-Straße 11 · 60487 Frankfurt<br>
-      Spendenkonto: Frankfurter Sparkasse · IBAN DE08 5005 0201 0200 8577 03 · BIC HELADEF1822</p>
+      <p class="ueber"><b>Mainhattan Mamas e.V.</b> ist ein gemeinnütziger Verein aus Frankfurt. Wir bringen Familien zusammen und stärken sie im Alltag. Unsere Partner nennen wir gern auf unserer Website.</p>
     </div>
-    <img class="zeichen" src="../gemeinsam-statt-einsam-zeichen-hell.svg" alt="">
-  </footer>
+    <p class="klein">Mainhattan Mamas e.V. · Konrad-Broßwitz-Straße 11 · 60487 Frankfurt · Spendenkonto IBAN DE08 5005 0201 0200 8577 03 · BIC HELADEF1822</p>
+  </div>
 
 </div>
 </body>
