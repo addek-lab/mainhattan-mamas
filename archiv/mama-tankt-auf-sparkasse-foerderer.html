@@ -1,0 +1,15 @@
+<!--
+  Herausgenommen am 15.12.2026 auf Wunsch der Kundin: Frankfurter Sparkasse als Förderer im Kasten
+  „Kooperationspartner“ auf mama_tankt_auf.html (war nur am 15.12.2026 live).
+
+  Wiederherstellen:
+  1. archiv/logo_frankfurter_sparkasse.svg nach src/ zurücklegen.
+  2. In src/mama_tankt_auf.html im .partner-card:
+     - Titel: „Kooperationspartner &amp; Förderer“
+     - Satz ergänzen: „… am Weißen&nbsp;Stein und wird gefördert von der Frankfurter&nbsp;Sparkasse.“
+     - .partner-card__logos--single → .partner-card__logos--gross und das zweite Logo unten einfügen.
+  Die CSS-Klassen (.partner-card__logos--gross, .partner-logo__img--kompakt) sind noch in styles.css.
+-->
+<div class="partner-logo">
+    <img class="partner-logo__img--kompakt" src="logo_frankfurter_sparkasse.svg" alt="Frankfurter Sparkasse" width="732" height="322">
+</div>

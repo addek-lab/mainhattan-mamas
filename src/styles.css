@@ -1848,4 +1848,6 @@ div.partner-logo:hover { border-color: var(--color-border-light); }
 .need-callout .btn-row { margin-top: 0.25rem; }
 .need-callout .btn-row .btn { margin-top: 0; }
 .longread--first { margin-top: 0; }
+.gse-logo { margin-bottom: 1rem; }
+.gse-logo img { display: block; width: 100%; max-width: 360px; height: auto; }
 @media (max-width: 480px) { .need-callout { padding: 1.25rem; } }
